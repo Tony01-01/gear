@@ -41,7 +41,7 @@ jobs:
           install: procps
 
       - name: "Install: Packages from Scoop"
-        uses: MinoruSekine/setup-scoop@v4.0.1
+        uses: MinoruSekine/setup-scoop@v4.0.2
         with:
           apps: >-
             perl
