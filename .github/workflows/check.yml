@@ -13,7 +13,7 @@ jobs:
   unused-deps:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: cargo-bins/cargo-binstall@main
       - run: cargo binstall --no-confirm cargo-shear
       - run: cargo shear
@@ -44,7 +44,7 @@ jobs:
       __GEAR_WASM_BUILDER_NO_FEATURES_TRACKING: 1
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: "ACTIONS: Setup caching"
         uses: Swatinem/rust-cache@v2
@@ -185,7 +185,7 @@ jobs:
       __GEAR_WASM_BUILDER_NO_FEATURES_TRACKING: 1
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: "ACTIONS: Setup caching"
         uses: Swatinem/rust-cache@v2
@@ -226,7 +226,7 @@ jobs:
       RUSTUP_HOME: /tmp/rustup_home
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           submodules: recursive
 
@@ -248,7 +248,7 @@ jobs:
         uses: foundry-rs/foundry-toolchain@v1
 
       - name: "Install: Node.js"
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22.x
 
@@ -323,7 +323,7 @@ jobs:
           access_token: ${{ github.token }}
 
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: "Install deps"
         run: |

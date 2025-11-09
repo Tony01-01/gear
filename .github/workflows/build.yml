@@ -66,7 +66,7 @@ jobs:
       RUSTUP_HOME: /tmp/rustup_home
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: "Install: Setup linker"
         uses: ./.github/actions/setup-linker
@@ -199,7 +199,7 @@ jobs:
 
       - name: Upload artifacts
         if: ${{ github.event_name == 'push' && inputs.production && matrix.profiles.name == 'release' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           path: artifact
 
@@ -219,7 +219,7 @@ jobs:
       CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: "-Ctarget-feature=+crt-static"
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: "Install: Setup linker"
         uses: ./.github/actions/setup-linker
