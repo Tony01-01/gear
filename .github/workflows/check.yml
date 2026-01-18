@@ -13,7 +13,7 @@ jobs:
   unused-deps:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: cargo-bins/cargo-binstall@main
       - run: cargo binstall --no-confirm cargo-shear
       - run: cargo shear
@@ -44,7 +44,7 @@ jobs:
       __GEAR_WASM_BUILDER_NO_FEATURES_TRACKING: 1
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: "ACTIONS: Setup caching"
         uses: Swatinem/rust-cache@v2
@@ -166,7 +166,7 @@ jobs:
 
       - name: "ACTIONS: Cache MSVC CRT"
         if: ${{ matrix.name == 'windows-x86_64' }}
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: /home/runner/.cache/cargo-xwin/xwin
           key: ${{ matrix.name }}-${{ hashFiles('cargo-xwin-version.txt') }}
@@ -185,7 +185,7 @@ jobs:
       __GEAR_WASM_BUILDER_NO_FEATURES_TRACKING: 1
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: "ACTIONS: Setup caching"
         uses: Swatinem/rust-cache@v2
@@ -226,7 +226,7 @@ jobs:
       RUSTUP_HOME: /tmp/rustup_home
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           submodules: recursive
 
@@ -248,7 +248,7 @@ jobs:
         uses: foundry-rs/foundry-toolchain@v1
 
       - name: "Install: Node.js"
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22.x
 
@@ -318,12 +318,12 @@ jobs:
     steps:
       - name: Cancel Previous Runs
         if: ${{ github.event_name == 'pull_request' }}
-        uses: styfle/cancel-workflow-action@0.12.1
+        uses: styfle/cancel-workflow-action@0.13.0
         with:
           access_token: ${{ github.token }}
 
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: "Install deps"
         run: |
